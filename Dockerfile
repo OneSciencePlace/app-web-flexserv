@@ -1,8 +1,8 @@
 # The shared session files (web/: the session contract, the token gate, the
 # supervisor, the private network) come from app-template's kit image rather
 # than a copy kept in this repo: a fix to them reaches this image by bumping
-# this line. A branch build of the kit until app-kit 1.3.0 is released.
-FROM ghcr.io/onescienceplace/app-kit:sha-02635dd@sha256:e6b2c5415d525e3a62fa276648f1563a261c61f6e65d2f0882a1dbbde187a46a AS kit
+# this line.
+FROM ghcr.io/onescienceplace/app-kit:1.3.0@sha256:54b290769651fd4a6a507c8c6a5dd8970082194e675641a99c569cc56b631275 AS kit
 
 # FlexServ 1.4.6, from its author's image: FlexServ's gateway
 # (/app/flexserv/bin/flexserv-gateway, a web page and an OpenAI-style API)
