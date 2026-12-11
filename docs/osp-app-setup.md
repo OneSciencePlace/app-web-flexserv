@@ -118,9 +118,9 @@ include Staging, Processing inputs, Queued, Running, Finished, Failed.
 Once the job is Running and FlexServ has started, a **Connect** button
 appears. Click it. FlexServ's page opens in a new browser tab.
 
-- **Leave FlexServ's token box empty**: the session supplies FlexServ's token
-  itself. For a gated Hugging Face model, enter your Hugging Face token in the
-  box beside it.
+- **FlexServ's token box is already filled in** (shown as dots) with your
+  session's token. For a gated Hugging Face model, enter your Hugging Face
+  token in the box beside it.
 - **Models you fetch** go to your models folder, and are there in your next
   session.
 - **Closing the tab does not end the session.** Click **Connect** again to get back.
@@ -130,10 +130,9 @@ appears. Click it. FlexServ's page opens in a new browser tab.
 ## 5. From your own programs
 
 The session answers programs too, at its `https://` address, with the session
-token as a bearer token. Both are in the link the **Connect** button opens:
-`https://<session address>/?token=<token>`. Copy that link rather than
-following it (once the page has opened, the token is no longer in the address
-bar). Then, for example:
+token as a bearer token. FlexServ's page shows both: open any of its curl
+examples and copy it, or take the address and the token from
+it. For example:
 
 ```bash
 curl -H "Authorization: Bearer <token>" https://<session address>/v1/models
@@ -146,7 +145,9 @@ like a password, and don't put it in a notebook you share.
 ## If something is wrong
 
 - **No Connect button while the job is Running:** check step 2: the session
-  token binding must name `OSP_APP_TOKEN`, exactly. Then submit a new job.
+  token binding must name `OSP_APP_TOKEN`, exactly: not
+  `APPTAINERENV_OSP_APP_TOKEN` or `SINGULARITYENV_OSP_APP_TOKEN`, which the
+  launcher's own prefixes are. Then submit a new job.
 - **Connect opens a page that says only "403 Forbidden":** the app did not
   receive the session token, so it made up its own and refuses the link.
   Check step 2 the same way.
@@ -159,6 +160,10 @@ like a password, and don't put it in a notebook you share.
 - **The job fails otherwise:** open **Output** and read the job's messages. A
   line starting `[session]`, `[supervise]`, `[private-net]`, `[flexserv]` or
   `[app]` says what stopped it.
-- **Fetching a model fails:** the compute node may have no internet access.
-  Put the model in your models folder from a machine that has (a login node,
-  say), or use the system's shared pool.
+- **Fetching a model fails, with an error about resolving a name:** on some
+  systems (an AWS ParallelCluster, for one) containers under the run profile
+  get no DNS server. Add `--bind /etc/resolv.conf:/etc/resolv.conf:ro` to the
+  container launch arguments.
+- **Fetching a model fails otherwise:** the compute node may have no internet
+  access. Put the model in your models folder from a machine that has (a login
+  node, say), or use the system's shared pool.

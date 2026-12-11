@@ -49,15 +49,17 @@ Press Ctrl+C in the terminal to stop.
 - **Fetching a model needs internet access** from the machine the session runs
   on, which some clusters do not give. For a gated Hugging Face model, enter
   your Hugging Face token in the box at the top of FlexServ's page.
-- **Leave FlexServ's own token box empty.** The session already takes care of
-  FlexServ's token for you.
+- **FlexServ's token box is filled in for you** with this session's token
+  (shown as dots), so the curl examples on FlexServ's page are ready to copy.
 - **Closing the tab does not end the session.** Open the link again to get
   back. The session ends when the job ends or is canceled.
 
 ## From your own programs
 
 The session's address and its token work for programs too: send the token as
-a bearer token.
+a bearer token. The easiest place to get both is any curl example on
+FlexServ's page: it has the session's address and its token,
+ready to run.
 
 ```bash
 curl -H "Authorization: Bearer $TOKEN" https://<session address>/v1/models
@@ -74,7 +76,7 @@ reply = client.chat.completions.create(
 ```
 
 Locally the address is `http://localhost:8080`; on OSP it is the `https://`
-address of your session, and the token is the one in its link
+address of your session
 ([docs/osp-app-setup.md](docs/osp-app-setup.md#5-from-your-own-programs)).
 Treat the token like a password: anyone who has it can use your session until
 it ends.

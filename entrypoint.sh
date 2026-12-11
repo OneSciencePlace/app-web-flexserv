@@ -18,7 +18,9 @@
 #     every request it lets through (OSP_APP_UPSTREAM_TOKEN_FILE): users and
 #     programs only ever use the session token.
 #   * Programs may send the session token as "Authorization: Bearer <token>"
-#     (OSP_APP_BEARER=1), browsers as ?token= and then a cookie.
+#     (OSP_APP_BEARER=1), browsers as ?token= and then a cookie. The token
+#     exchange also leaves the session token where FlexServ's page looks for
+#     its token (OSP_APP_TOKEN_STORAGE_KEY), so its curl examples carry it.
 #
 # Several processes, so this script stays and supervises them
 # (web/supervise.sh): bash, not sh.
@@ -70,6 +72,12 @@ fi
 export OSP_APP_HEALTH_PATH="${OSP_APP_HEALTH_PATH:-healthz/ready}"
 # Programs may use the session token as a bearer token.
 export OSP_APP_BEARER=1
+# FlexServ's page keeps its token in the browser's local storage under this
+# key and builds its curl examples from it. The gate's token exchange puts the
+# session token there, so the examples work as shown, for programs too; the
+# gate replaces the header on the page's own requests anyway. The cost: the
+# session token is readable by scripts on the session's pages.
+export OSP_APP_TOKEN_STORAGE_KEY=flexserv_smoke_token
 
 # --------------------------------------------------------------------------
 # FlexServ's secrets: new for each session, in the session directory (0600),

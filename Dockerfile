@@ -2,7 +2,7 @@
 # supervisor, the private network) come from app-template's kit image rather
 # than a copy kept in this repo: a fix to them reaches this image by bumping
 # this line. A branch build of the kit until app-kit 1.3.0 is released.
-FROM ghcr.io/onescienceplace/app-kit:sha-c6d63ab@sha256:8f43154b7a6624d341311a36f2db8a48c399c872dde34166b136b4c34a3f6493 AS kit
+FROM ghcr.io/onescienceplace/app-kit:sha-02635dd@sha256:e6b2c5415d525e3a62fa276648f1563a261c61f6e65d2f0882a1dbbde187a46a AS kit
 
 # FlexServ 1.4.6, from its author's image: FlexServ's gateway
 # (/app/flexserv/bin/flexserv-gateway, a web page and an OpenAI-style API)

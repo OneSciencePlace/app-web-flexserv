@@ -26,8 +26,10 @@ browser or program ──https──▶ Satellite proxy ──reverse SSH tunnel
 3. The user gets
    `https://<session-label>.<sat-id>.sat.<domain>/?token=<token>`. The Satellite
    proxy holds the TLS certificate; the gate checks the token, swaps it for a
-   cookie, and passes the browser through to FlexServ. A program sends the
-   same token as `Authorization: Bearer <token>` on every request instead.
+   cookie, and passes the browser through to FlexServ. It also leaves the
+   token where FlexServ's page looks for its own, so the page's curl examples
+   carry it. A program sends the same token as `Authorization: Bearer <token>`
+   on every request instead.
 
 FlexServ never sees the session token. Its own token, which cannot be turned
 off, is new for each session and known only to FlexServ and the gate, which

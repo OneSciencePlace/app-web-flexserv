@@ -39,6 +39,16 @@ the session's only TCP listener. FlexServ cannot take that shape on its own:
   carries the session token as `Authorization: Bearer <token>`, with no cookie
   and no redirect; browsers use `?token=` once and then a cookie, as in every
   OSP app.
+- **FlexServ's page builds its curl examples from the token it keeps in the
+  browser's local storage** (`flexserv_smoke_token`). With
+  `OSP_APP_TOKEN_STORAGE_KEY`, the gate's token exchange (the link the user
+  follows) also puts the session token there, so the page's token box is
+  filled and its examples are right for programs, with nothing changed in
+  FlexServ. The page's own requests carry it too, and the gate replaces it
+  with FlexServ's token on the way in. The cost: the session token is
+  readable by scripts on the session's pages, where the cookie alone is
+  `HttpOnly`, and stays in the browser's storage after the session (useless
+  by then).
 - **Its admin secret** is set the same way (`FLEXSERV_ADMIN_SECRET`, new each
   session). Without it the gateway makes one and prints it twice in its
   start-up log, which is the job's output. Nothing in a session uses it.
@@ -89,7 +99,8 @@ Set by the caller (the app definition, `docker run -e`, `apptainer run --env`):
 | `BACKEND_*`, `GATEWAY_*` | FlexServ's | FlexServ's own settings (`flexserv-gateway --help`), passed through; arguments after the image name reach `flexserv-gateway` too |
 
 Set by the image (in `entrypoint.sh`; a caller's value is replaced):
-`OSP_APP_BEARER=1`, `OSP_APP_UPSTREAM_TOKEN_FILE`, `FLEXSERV_TOKEN`,
+`OSP_APP_BEARER=1`, `OSP_APP_TOKEN_STORAGE_KEY=flexserv_smoke_token`,
+`OSP_APP_UPSTREAM_TOKEN_FILE`, `FLEXSERV_TOKEN`,
 `FLEXSERV_ADMIN_SECRET`, `GATEWAY_MODEL_FETCH_HEADER_PASSTHROUGH`, the
 gateway's file paths above, `NO_COLOR=1`, and FlexServ's ports (`--port 8000`,
 `--backend-port 8001`, `--backend-host 127.0.0.1`), which are only ever on
